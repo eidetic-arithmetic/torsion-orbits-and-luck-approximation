@@ -1,0 +1,794 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Gal}{\operatorname{Gal}}
+\title{Logarithmic equidistribution of torsion orbits\\
+\large From individual separation to uniform tails on semiabelian varieties}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A lower bound for an analytic function at a point of order $N$
+can lose any fixed power of $\log N$ in its logarithm and
+still imply uniform integrability over torsion orbits. This
+holds even for orbits arbitrarily far from equidistribution.
+At a chosen resolution we separate low-order characters, then
+test the analytic function on a low-order grid in each remaining
+coset. This yields a stretched exponential tail for the logarithmic
+singularity under polynomial multiplication by random units.
+We apply the result to the toral conjecture of Dimitrov and
+Habegger and to Galois orbits on arbitrary semiabelian varieties
+over number fields. The arithmetic input for separation is
+OpenAI's finite-precision comparison theorem.
+\end{abstract}
+
+\section{Statements}
+Write $\T=\R/\Z$, $\U_N=(\Z/N\Z)^\times$ and
+$\e(t)=\exp(2\pi i t)$. Let $F:\T^b\to\C$ be real analytic.
+Assume that at every torsion point $x$ of order $n$,
+\[
+     F(x)=0 \quad\text{or}\quad
+       |F(x)|\ge\exp\big(-C(1+\log n)^C\big).             \tag{1}
+\]
+Write $L_F=\max(0,-\log |F|)$ off its zero set, with value
+zero at zeros. Giving zeros value zero means that they make
+no contribution to a sum.
+
+\begin{theorem}[Uniform tails]\label{tail}
+Fix $D\ge1$. There are $c,\beta>0$ depending only on $F,b,D$
+and (1) such that, for any $N$ and any $x_1,\ldots,x_D\in
+\T^b[N]$, a uniform $a\in\U_N$ satisfies
+\[
+    \Pr\left\{L_F\left(\sum_{i=1}^D a^i x_i\right)>t\right\}
+                   \le c^{-1}\exp(-c t^\beta) \qquad(t\ge0).
+                                                            \tag{2}
+\]
+In particular all positive moments are bounded uniformly.
+\end{theorem}
+There is no constant term in the polynomial orbit. For a
+constant orbit concentrated at a nonzero value tending to
+zero the conclusion fails.
+
+\begin{theorem}[Semiabelian orbits]\label{semi}
+Let $G$ be a semiabelian variety over a number field $K$ with
+a fixed complex embedding, and $Z\subsetneq G$ a closed
+subvariety defined over $\overline{\Q}$. The positive part
+of the logarithmic proximity to $Z$, counted as zero on $Z$,
+has a tail as in (2) on the Galois orbit over $K$ of every
+torsion point. For a generic sequence of such points the
+averages of logarithmic proximity converge to its integral
+on the maximal compact subgroup with Haar probability.
+This holds for every fixed positive absolute moment as well
+as for the signed first moment. It also holds on the full
+$N$-torsion as $N\to\infty$.
+\end{theorem}
+
+Here a sequence is generic if every proper closed algebraic
+subset over $\overline{\Q}$ contains only finitely many of
+its terms. A logarithmic proximity function is continuous
+off $Z$ and locally differs from $-\log\max|f_j|$ by a bounded
+function, for local generators $f_j$ of the ideal. The theorem
+applies to local N\'eron functions of effective divisors,
+and by subtraction to arbitrary divisors using their support
+for the omitted points. For abelian varieties it answers
+\href{https://arxiv.org/abs/2611.35871}{de Jong--Laga--Shokrieh},
+(1.6) and Remark 1.2. We give quantitative statements below.
+
+\begin{theorem}[Toral conjecture]\label{torus}
+For any nonzero Laurent polynomial $P$ over $\overline{\Q}$
+in $b$ variables and torsion $\zeta$ of order $N$, put
+\[
+         \Delta=\min\{\|h\|_\infty:0\ne h\in\Z^b,\ \zeta^h=1\}.
+\]
+For $\Delta$ sufficiently large, all values in the following
+formula are nonzero and for some $\kappa>0$
+\[
+        \frac{1}{\varphi(N)}\sum_{a\in\U_N}\log|P(\zeta^a)|
+                   = m(P)+O_P(\Delta^{-\kappa}),
+\]
+where $m(P)$ is the logarithmic Mahler measure.
+\end{theorem}
+This is \href{https://arxiv.org/abs/1909.06051}{Dimitrov--Habegger},
+Conjecture 1.3, including toral hypersurfaces. We obtain
+the same conclusion for products of logarithms and with
+suitable weights. The key point is that the strictness
+$\Delta$ may grow arbitrarily slowly compared to $N$.
+Simply multiplying a discrepancy bound by $(\log N)^C$
+would not suffice.
+
+\paragraph{Arithmetic dependency.}
+Theorem~\ref{tail} is analytic. For the geometric applications
+we use (1) as deduced below and in \texttt{abelian-gap.md}
+from OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf}{\emph{Effective Zilber--Pink for mixed Shimura varieties}},
+Theorem 7.6(ii). The toral case does not require the
+semiabelian extension. We make no claim about the size of
+the exponent in (1).
+
+\section{Polynomial phases on units}
+A restriction on $a\bmod N$ means that at each prime
+$p\mid N$ there is a nonempty allowed set modulo $p$ omitting
+at most $M$ classes. There are no restrictions on lifts at
+higher powers. Use uniform probability on the restricted set.
+
+\begin{lemma}\label{phase}
+If $\alpha_i\in\T[N]$, $1\le i\le D$, and
+$H=\max_i\ord(\alpha_i)$, then
+\[
+       \left|\EE_a\,\e\left(\sum_{i=1}^D\alpha_i a^i\right)\right|
+                           \ll_{M,D} H^{-\gamma}
+\]
+for some $\gamma=\gamma(M,D)>0$, uniformly over the restrictions.
+\end{lemma}
+\begin{proof}
+A linear character of order $h$ averages to zero if $h$
+is divisible by a prime square, by averaging the unrestricted
+lifts. For squarefree $h$ the absolute mean is at most
+$\prod_{p\mid h,\ p>2M} M/(p-M)$ by the Chinese remainder
+theorem, using the trivial bound at smaller primes. For $M=0$
+the complete character sum suffices. This proves the result
+for $D=1$. We also have, for any $h\mid N$, a point mass
+bound $O_{M,\epsilon}(h^{-1+\epsilon})$ on reduction modulo
+$h$, since the cost over the uniform distribution is at most
+$\prod_{p\mid h}p/\max(1,p-M)\ll_{M,\epsilon} h^\epsilon$.
+Only a bounded set of primes can cost more than $p^\epsilon$
+each.
+
+Let $D\ge2$ and $q=\ord(\alpha_D)$. For two independent
+samples $a,a'$ put $s=a'-a$. Conditional on $s$, $a$ has
+a restriction with at most $2M$ omissions per prime. The
+difference phase has degree at most $D-1$, with coefficient
+$D s\alpha_D$ of $a^{D-1}$. Except with probability
+$O_{M,D}(q^{-1/3})$ its order is at least $\sqrt q$.
+Indeed otherwise $\gcd(q,Ds)>\sqrt q$, so $s$ is divisible
+by $h/\gcd(h,D)$ for some divisor $h>\sqrt q$ of $q$.
+Use the point mass estimate conditional on the first sample,
+the divisor bound $\tau(q)\ll_\epsilon q^\epsilon$, and
+sufficiently small $\epsilon$. Apply induction to the
+conditional difference phase and average to bound the squared
+absolute mean. This proves power decay in $q$.
+
+If $q<H^\eta$ with $\eta>0$ small, expand
+$\e(\alpha_D a^D)$ into its $q$ Fourier terms of period $q$,
+with coefficients at most one in absolute value. This shifts
+just the linear coefficient of the lower-degree phase.
+The maximum order among its coefficients stays at least
+$H/q$, since adding a fraction of denominator $q$ can reduce
+a denominator by a factor of at most $q$. By induction
+the resulting bound is $O(q(H/q)^{-\gamma'})$, where
+$\gamma'$ is the preceding exponent. Choose
+$\eta<\gamma'/(1+\gamma')$ and use the power decay in $q$
+when $q\ge H^\eta$.
+\end{proof}
+
+\begin{corollary}\label{phasecond}
+For $a$ uniform among units in a specified unit class
+modulo $q\mid N$, the bound in Lemma~\ref{phase} holds
+with right hand side $O_D(q(H/q)^{-\gamma})$.
+\end{corollary}
+\begin{proof}
+Expand the indicator of that residue class into additive
+characters modulo $q$. Their coefficient absolute values
+sum to one and conditioning costs $\varphi(q)$. Each
+linear shift reduces the maximum order by a factor at
+most $q$.
+\end{proof}
+
+\section{Analytic tests on small cubes}
+Let $I=[0,1]$. Consider real affine parametrizations
+$\theta(u)=v+Wu$ modulo $\Z^b$ on $I^j$, $j\le b$, where
+$W$ has entries of absolute value at most one. The functions
+$F\circ\theta$ on the cube form a restricted analytic family,
+with $v$ represented in $I^b$. They have a common holomorphic
+neighborhood and bound in the complex $u$ variables by compactness.
+All uses of o-minimality in this section are qualitative.
+
+\begin{lemma}\label{cube}
+Suppose $R\ge2$ and all entries of $v,W$ are rational of
+height at most $R^A$, with $A$ fixed. If (1) holds and
+$F\circ\theta$ is not identically zero, then for sufficiently
+large $R$ and fixed sufficiently large $B$ the measure in
+the cube of
+\[
+                     |F\circ\theta|\le\exp(-(\log R)^B)
+                                                            \tag{3}
+\]
+is at most $R^{-1}$, uniformly in the parametrization.
+The number of mesh cubes of side $1/\lceil R\rceil$ meeting
+this set is $O(R^{j-1})$ for $j>0$.
+\end{lemma}
+\begin{proof}
+The number of zeros on a coordinate segment in the cube is
+uniformly bounded unless the restriction vanishes identically.
+This follows by real analyticity and o-minimal uniform
+finiteness. Choose a fixed rational grid with more nodes
+in each coordinate than this bound. Vanishing on that grid
+implies vanishing on the entire cube by varying the coordinates
+successively. Thus at some grid point $u_0$ there is a
+nonzero value, of modulus at least $\exp(-(\log R)^{B_0})$
+by (1) for some fixed $B_0$. This also handles $j=0$.
+
+If the measure were greater than $R^{-1}$, there would be
+a segment from $u_0$ to the boundary on which (3) holds
+on a set of relative length at least $c_j/R$. This follows
+by polar integration, bounding the radial weight by its
+maximum on the segment. Parametrize the segment on $I$.
+Its function has a holomorphic extension bounded by a fixed
+constant to a fixed narrow complex neighborhood of $I$.
+Map a fixed open ellipse there containing $I$ conformally
+to the unit disc. On $I$ the map is bi-Lipschitz onto its
+image, a compact subset of the disc. Take
+$L=\lceil(\log R)^{B_0+2}\rceil$ nodes of (3) separated
+on the segment's unit parameter by $c_j/(3RL)$, possible
+by deleting the neighborhoods of previously chosen nodes.
+In the disc coordinate the Lagrange polynomial interpolating
+the values there has sup norm at most
+\[
+                     L(CRL)^L\exp(-(\log R)^B).
+\]
+For $B>B_0+4$ this is smaller than half the lower bound
+at $u_0$. Subtract this polynomial. The remainder is bounded
+and vanishes at the $L$ nodes, hence at $u_0$ has modulus
+at most $C_1\rho^L$ for some fixed $\rho<1$, by division
+by the corresponding Blaschke factors. Indeed the
+pseudohyperbolic diameter of the compact image of $I$ is
+less than one. This contradicts the value at $u_0$.
+
+We recall why the boundary costs only $O(R^{j-1})$ mesh
+cubes. In any fixed definable family of subsets of $I^j$
+of dimension less than $j$ this holds by induction.
+Cubes meeting such a set and with no face meeting it
+contain entire connected components, whose number is
+uniformly bounded. On the grid hyperplanes perpendicular
+to a coordinate axis the intersections have dimension
+less than $j-1$ except at boundedly many levels, by
+o-minimal dimension and uniform finiteness. Use induction
+on the other slices and the trivial count on those
+exceptional levels. The start in dimension one is uniform
+finiteness. Apply this to the boundary of (3), a fixed
+definable family with the threshold itself treated as a
+parameter. The volume estimate handles cubes contained
+in (3).
+\end{proof}
+
+\section{Resolving the cosets at the testing scale}
+\begin{proof}[Proof of Theorem~\ref{tail}]
+Let $R$ be large. Choose a large fixed integer $A$ below.
+At the $b+2$ scales
+\[
+              R_i=R^{A^i}\quad(0\le i\le b+1)
+\]
+take the rational span $E_i$ of the rows
+\[
+        h\in\Z^b,\qquad \|h\|_\infty\le R_i,\qquad
+                  \max_m\ord(h\cdot x_m)\le R_i .
+\]
+There is an $i\le b$ with $E_i=E_{i+1}$. Put $S=R_i$,
+$r=\dim E_i$ and $j=b-r$.
+
+Choose $U\in\mathrm{GL}_b(\Z)$ with first $r$ rows spanning
+$E_i$ and both matrix norms at most $S^{C_b}$. For detail
+start with independent generating rows, divide the first by
+its content, and perform integer column operations sending
+it to the first unit row. Two entries can be reduced to
+their gcd and zero by a determinant-one matrix with entries
+bounded by twice one plus their maximum absolute value by
+B\'ezout. Proceed on the remaining columns to put the
+rational span into the first $r$ slots. There are boundedly
+many operations on boundedly many entries, keeping all sizes
+polynomial. The inverse product of column operations gives
+$U$. By solving on a nonzero minor each of its first rows
+is a combination of the chosen rows with a common denominator
+at most $S^{O_b(1)}$. Thus the first $r$ coordinates of all
+$Ux_m$ have common denominator $q\mid N$ with
+$q\le S^{C_0}$, where $C_0$ depends only on $b,D$.
+Increase $C_0$ to cover both matrix norms too.
+
+Condition on a unit class modulo $q$. In these coordinates
+the first $r$ entries of $\sum a^m Ux_m$ have fixed value
+$v$ of denominator dividing $q$. For $j>0$ the last $j$
+entries are distributed with discrepancy $O(S^{-K})$ on
+axis-parallel boxes for any prescribed fixed $K$, by
+choosing $A$ sufficiently large depending on $K,b,D$.
+Indeed take nonzero frequencies $h'$ of norm at most
+$S^{2K+2}$. The row $(0,h')U$ is outside $E_i$ and has
+norm below $S^A$ if $A>2K+C_0+4$ (enlarging for dimension).
+Thus at least one phase coefficient has order greater than
+$S^A$. Corollary~\ref{phasecond} bounds every corresponding
+Fourier coefficient by $O_D(S^{C_0-(A-C_0)\gamma})$.
+The Erd\H os--Tur\'an--Koksma inequality, or simply its
+bound using the number of frequencies, proves the assertion.
+The crucial freedom here is to take $K$ large in terms
+of $C_0$ and then $A$ large in terms of $K$.
+
+Test $u\mapsto F(U^{-1}(v,u))$ on this last torus.
+If it vanishes identically there is no contribution to (2).
+Otherwise divide $I^j$ into $M^j$ equal cubes,
+$M=\lceil S^{C_0+1}\rceil$. On each rescaled cube the
+parametrization has entries bounded as in Lemma~\ref{cube}
+and rational heights $S^{O_{b,D}(1)}$. Real analyticity
+excludes identical vanishing on any of these cubes. Thus
+at threshold $\exp(-(\log S)^B)$ the small values are
+covered by $O(M^j S^{j-1})$ boxes of side $1/(M\lceil S\rceil)$,
+including all boundary cases by using a half-open partition
+and testing the closures. Their total probability is
+\[
+                    O(S^{-1}+M^j S^{j-1}S^{-K})=O(S^{-1})
+\]
+by choosing $K>b(C_0+3)+2$. If $j=0$ use (1) directly.
+The estimate is uniform in the unit class.
+
+Finally $R\le S\le R^{A^b}$. With a fixed $B'>B$ we get
+$\Pr\{L_F>(\log R)^{B'}\}\ll R^{-1}$ for all sufficiently
+large $R$, which gives (2).
+\end{proof}
+
+\paragraph{Full finite subgroups.}
+By averaging (2) over $x_1$ in any finite subgroup of $\T^b$
+and taking the other coefficients zero, we obtain the same
+tail on that subgroup. This argument also works on any mixture
+of polynomial unit orbits. No equidistribution argument is
+needed for this part.
+
+\section{Arithmetic input and the toral case}
+\subsection{A uniform bound for sparse cyclotomic readings}
+
+\begin{theorem}\label{my}
+Fix $k$ and a finite list of algebraic coefficients
+$c_1,\ldots,c_k$. For arbitrary $N$ and arbitrary integers
+$m_j$ the sum
+\[
+             \sum_{j=1}^k c_j\,\e(m_j/N)
+\]
+is zero or has absolute value at least $\exp(-(2+\log N)^C)$
+with $C$ depending only on the fixed data. More generally one
+can replace the linear form by a polynomial in the $k$ phases,
+of degree $d$ over a number field of degree $\delta$, with
+logarithmic heights of the coefficients at most $h$. Then
+the negative log of any nonzero absolute value is at most
+$(2+\log N+d+\delta+h)^C$ with $C$ depending on $k$.
+\end{theorem}
+\begin{proof}
+Here is the direct deduction from the comparison theorem,
+to isolate what is needed. Reduce the $m_j$ to $[0,N)$.
+Take the Kummer logarithm systems and the Tate period
+$\tau=2\pi i$, as in ZP Section 10.1 and the companion
+\texttt{measure.md}. On fixed sectors with a fourth-power
+level cover, use the lifted point
+$s_j=\e(m_j/(4N))$ and the path logarithm $\ell_j$ of
+$s_j^4$. The period is read in the comparison matrix
+or its inverse. The sector data remain in compact charts
+and
+\[
+                   N\ell_j=(m_j+k_jN)\tau
+\]
+with bounded integers $k_j$ from the markings. The charts
+include the coincident endpoint case as in that Kummer
+construction. Alternatively use disjoint endpoints as
+in the companion semiabelian proof.
+
+If the asserted bound fails for each successive exponent
+$i$, take counterexamples in an ultrapower at scale
+$u=(2+\log N+d+\delta+h)^i$. The graph point is moderate
+at precision exponent zero. The displayed relations are
+low polynomial tests since the coefficients have logarithmic
+height $O(1+\log N)=u^{o(1)}$. The tested polynomial
+in the $s_j^4$ is low as well, and its value is negligible.
+By ZP Theorem 7.6(ii) there is a representative of the same
+residue on the comparison graph with gap, where all these
+tests vanish. The continued Tate reading is still $\tau$,
+so the displayed equations force exactly the original
+logarithms and exactly the same phases. This contradicts
+the nonzero value. No polynomial of degree $N$ was used.
+\end{proof}
+
+For $c_j=1$ this gives quasipolynomial separation for
+arbitrary orders and a fixed number of terms, without an
+exceptional set of embeddings. For comparison see
+\href{https://arxiv.org/abs/2610.27231}{Cheng} for symmetric
+five-term sums and prime orders. The stronger power lower bound
+$N^{-C_k}$ of Myerson's question remains open here.
+For fixed $k$, the sign of any real sum of this form with
+fixed algebraic coefficients is decidable in time polynomial
+in the binary input length: approximate to a sufficiently
+large polynomial number of bits using ordinary interval
+arithmetic for $\pi$ and bounded trigonometric series and
+compare with half a dyadic lower bound. This is again an
+existence statement for a machine with the separation
+exponent built in. It includes fixed sparse trigonometric
+comparisons by taking conjugates.
+
+\subsection{From tails to power savings}
+We record the truncation argument in a form applicable
+also to abelian varieties. On a compact real torus use Haar
+probability $m$. A nonzero real analytic $F$ satisfies
+\[
+                  m\{|F|\le u\}\ll_F u^\alpha,\qquad
+                          0<u\le1,                         \tag{4}
+\]
+for some $\alpha>0$. For example near each point some
+fixed directional derivative of the real or imaginary
+part, of finite order $k$, is bounded away from zero.
+Use a finite cover and Fubini on small parallel boxes.
+On each such line the one-variable estimate is $O(u^{1/k})$
+for $k>0$, by divided differences on $k+1$ separated
+sublevel points. Order zero is immediate.
+
+Suppose probability measures $\nu$ have the tail (2) for
+$F$ and satisfy
+\[
+       \left|\int f\,d(\nu-m)\right|\le \eta\|f\|_{C^3}
+                                                            \tag{5}
+\]
+for all smooth $f$, with $\eta\to0$. Then for some $\sigma>0$
+\[
+         \int \log|F|\,d\nu=\int \log|F|\,dm+O(\eta^\sigma),
+                                                            \tag{6}
+\]
+omitting zeros. Indeed a smooth cutoff equal to one on
+$|F|\le u$ and zero for $|F|\ge2u$ has $C^3$ norm
+$O_F(u^{-6})$ by using $|F|^2/u^2$. The small set has
+$\nu$-measure $O(u^\alpha+\eta u^{-6})$ by (4). Replace
+the logarithm by a smooth truncation at scale $u$, agreeing
+outside $|F|\le 2u$, constant $\log u$ inside $|F|\le u$,
+with $C^3$ norm $O_F(u^{-7})$. The error on the small
+set is bounded by Cauchy--Schwarz using (2), (4) and
+$|\log u|$ for the truncated term. Put $u=\eta^{1/14}$.
+The same proof works for any fixed product of such logarithms
+and smooth weights, omitting the union of their zero sets.
+Use H\"older and the higher moments, and take a smaller
+fixed power of $\eta$ when necessary.
+
+\begin{proof}[Proof of Theorem~\ref{torus}]
+Apply Theorem~\ref{my} to $F(t)=P(\e(t_1),\ldots,\e(t_b))$
+and Theorem~\ref{tail} with $D=1$. For nonzero $h$ with
+$\|h\|_\infty\le\sqrt\Delta$, the order of $\zeta^h$
+is at least $\sqrt\Delta$. Lemma~\ref{phase} and the
+Erd\H os--Tur\'an--Koksma inequality with frequency cutoff
+$\lfloor\sqrt\Delta\rfloor$ give box discrepancy
+$O(\Delta^{-\gamma_0})$ for a fixed $\gamma_0>0$, using
+the logarithmic sum of reciprocal frequency weights. This
+implies (5) with $\eta=O(\Delta^{-\gamma_1})$ for some
+$\gamma_1>0$ by approximating $f$ on a grid with
+$\lceil\Delta^{\gamma_0/(2b)}\rceil$ intervals per coordinate,
+using just its Lipschitz norm. Apply (6). Finally the
+torsion points on the zero set lie in finitely many proper
+torsion cosets by Laurent's theorem, so their $\Delta$ is
+bounded. Taking a unit power preserves $\Delta$.
+\end{proof}
+
+Fixed polytope indicators in angle coordinates can be
+included among the weights. Indeed their boundaries have
+$O(u)$ volume in a tube of width $u$ and $O(u)$ probability
+there for $u$ a sufficiently small fixed power of
+$\Delta^{-1}$ by the same grid estimate. Smooth the
+indicators across that tube and use Cauchy--Schwarz on it.
+The same argument works for any fixed globally subanalytic
+window with boundary of lower dimension by the mesh count
+in Lemma~\ref{cube}.
+
+\section{A polynomial family in every semiabelian image}
+It would be wrong to assume that a homothety on an abelian
+variety lifts to the same homothety on an extension by a
+torus. The cyclotomic character intervenes. A second issue
+is that the extension need not split even up to isogeny.
+
+\begin{lemma}\label{adelic}
+For a semiabelian variety $G/K$ with $K$ a number field,
+there is a fixed $d\ge1$ with the following property.
+For every torsion point $P$ there are torsion points $X,Y$
+such that $P=X+Y$ and for every adelic unit
+$a\in\widehat{\Z}^\times$ an element of $\Gal(\overline K/K)$
+acts on $P$ by
+\[
+                       P\longmapsto a^d X+a^{2d}Y.
+                                                            \tag{7}
+\]
+The elements realizing (7) can be chosen independently of
+$P$.
+\end{lemma}
+\begin{proof}
+Enlarge the number field so that the torus $T$ splits and
+the abelian quotient $A$ has a polarization over the field.
+Write $\widehat T(G)$ for its full Tate module. Choose a
+$\widehat{\Z}$-linear splitting of
+\[
+     0\longrightarrow\widehat T(T)\longrightarrow\widehat T(G)
+          \longrightarrow\widehat T(A)\longrightarrow0,
+\]
+possible since the quotient is free. This is just a choice
+of coordinates on the module. By Serre's homothety theorem
+(see e.g. the input in the proof of Lemma 3.2 in
+\href{https://arxiv.org/abs/2011.05815}{arXiv:2011.05815}),
+the image on $A$ contains multiplication by $h=a^c$ for
+every $a$, with fixed $c$. The Weil pairing gives the action
+$h^2$ on the torus part, at every prime by using the
+rational Tate modules. If $A=0$ use openness of the
+cyclotomic image to arrange the same assertion. Thus for
+every such $h$ the image contains a matrix
+\[
+                  U(h,v)=
+                  \begin{pmatrix}h^2&h v\\0&h\end{pmatrix}.
+\]
+Here $v$ lies in the module $E$ of homomorphisms from the
+abelian to the torus part. Let $J\subset E$ consist of
+those $v$ for which $U(1,v)$ is in the image. This is
+a closed additive subgroup and hence a $\widehat\Z$-submodule.
+The allowed $v$ for $h$ form exactly one coset
+$f(h)\in E/J$. By multiplying the matrices,
+\[
+          f(hk)=f(h)+h f(k),\qquad
+                   (h-1) f(k)=(k-1) f(h).                 \tag{8}
+\]
+
+Choose a $c$th power $h_0$ for which $h_0-1=C u$ with a
+positive integer $C$ and $u\in\widehat\Z^\times$. At each
+prime with $p-1\nmid c$ choose its component nontrivial
+modulo $p$. At the remaining finitely many primes choose
+a $c$th power different from one. Take $v_0\in E$ lifting
+$u^{-1}f(h_0)$. Equation (8) gives
+\[
+                         C f(h)=(h-1)v_0\pmod J .
+\]
+To divide despite possible torsion modulo $J$, first take
+$h=a^{c\varphi(C)}\equiv1\bmod C$, with $\varphi(1)=1$.
+Then $1+h+\cdots+h^{C-1}$ is divisible by $C$, so
+\[
+                  f(h^C)=\frac{h^C-1}{C}v_0\pmod J .
+\]
+With $d=c\varphi(C)C$ and $b=a^d$ the actual image
+therefore contains $U(b,(b-1)v_0/C)$ for every $a$.
+
+In our chosen coordinates let $P=(P_T,P_A)$, using
+$\widehat T(G)/N\widehat T(G)\simeq G[N]$ at the necessary
+levels. Take $Z$ in the torus torsion with $CZ=v_0P_A$.
+On $P$ the upper-right term acts by $b(b-1)Z$, well
+defined since $b-1$ is divisible by $C$. Thus (7) holds
+with $X=(-Z,P_A)$ and $Y=(P_T+Z,0)$. The orders divide
+$C\ord(P)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{semi}]
+Identify the maximal compact subgroup $H$ with $\T^b$
+by a basis of the period lattice. The identification is
+real analytic, sends the rational grid to the torsion of
+$G$, and $H$ is Zariski dense. Indeed the torsion is
+dense in the abelian quotient and in the torus fibers
+above torsion points. Take an algebraic projective
+compactification over $\overline{\Q}$ and homogeneous
+equations $f_i$ of the closure of $Z$ as a subscheme
+there, in degrees $d_i$. On $H$ use
+\[
+           F([X])=\sum_i\frac{|f_i(X)|^2}{(\sum_j|X_j|^2)^{d_i}} .
+\]
+This is real analytic and not identically zero. Theorem 2
+of \texttt{abelian-gap.md} gives (1) for every nonzero term
+with the max norm on the lifts. Changing to the Euclidean
+norm costs at most a fixed factor. Thus (1) holds for $F$.
+Off $Z$ the specified proximity differs from $-\tfrac12\log F$
+by a bounded function, by compactness and comparison of
+local generating sets.
+
+Fix a uniform member $P$ of a Galois orbit. For each adelic
+unit, the transformation in Lemma~\ref{adelic} permutes this
+orbit. Thus averaging first over the elements of the orbit
+and also over the units leaves its distribution unchanged.
+For each fixed $P$ the inner average is a polynomial orbit
+of the form in Theorem~\ref{tail} at modulus $C\ord(P)$.
+Here one may lift representatives of the finite unit group
+to adelic units arbitrarily. This proves the asserted tail.
+For all $N$-torsion use the finite subgroup observation.
+
+For a generic sequence of torsion points the orbit measures
+converge weakly to Haar measure on $H$ by
+\href{https://arxiv.org/abs/1808.00855}{K\"uhne}, Theorem 1,
+using zero height. The full grids also converge by ordinary
+Riemann sums. The singular set has Haar measure zero by
+(4). Every bounded truncation, with any bounded convention
+on $Z$, has a discontinuity set of measure zero, hence its
+integrals converge. The uniform tails permit removal of
+the truncation, including for every fixed moment. For
+differences of effective divisors use the union of their
+supports, again assigning zero on the omitted set. This
+completes the proof.
+\end{proof}
+
+\section{Quantitative statements for abelian varieties}
+\subsection{Galois orbits}
+Fix a projective embedding from a symmetric ample bundle over
+$K$ on an abelian variety $A$. Let $\omega(P)$ be the least
+degree of a hypersurface of $A$ over $K$ containing $P$,
+in the degree convention of
+\href{https://arxiv.org/abs/2410.21679}{Yap}, Theorem 1.3.
+For torsion $P$ the smooth discrepancy (5) of its Galois orbit
+is $O(\omega(P)^{-1/8})$. Indeed take the parameter of that
+theorem equal to a sufficiently large constant times
+$\omega(P)^{-1/8}$. Its exceptional hypersurface then has
+degree less than $\omega(P)$ for each test, and the canonical
+height is zero. All smooth norms in fixed charts are equivalent.
+
+Consequently (6) gives a power saving in $\omega(P)$ for
+the logarithm of the projective reading $F$ in the preceding
+proof. The same is true for local N\'eron functions. To see
+this for an effective divisor, take local equations and a
+smooth partition of unity. Near the divisor the difference
+between a local N\'eron function and $-\tfrac12\log F$
+extends smoothly: after factoring out the local defining
+equation, the remaining normalized sum of squared moduli
+is smooth and strictly positive. Use (5) on the smooth part
+and the small-set estimate for omitted points. Subtract for
+a general divisor. This quantitative assertion does not
+require identifying the growth of $\omega$ on a sequence
+known only to be generic.
+
+\subsection{Full torsion and the flat exceptional components}
+We give a more precise rate for the full grid. Let $A$ have
+complex dimension $g\ge1$, and fix an archimedean place.
+Write $n=2g$ and identify the underlying real torus with
+$\T^n$. Use a translation-invariant Hermitian metric and Haar
+probability. For an irreducible divisor $D$ over
+$\overline{\Q}$ and a local N\'eron function $\lambda$ for it,
+put
+\[
+ E_N(D)=N^{-n}\sum_{P\in A[N]\setminus D}\lambda(P)
+                  -\int_{A(\C)}\lambda\,dm .
+\]
+
+\begin{theorem}\label{rate}
+If $D$ is not a translate of an abelian subvariety, there is
+an $\epsilon>0$ such that
+\[
+                           E_N(D)=O(N^{-2-\epsilon}).
+\]
+If $D$ is a translate, write it as the inverse image of a
+point $z$ by the quotient onto an elliptic curve $E$ with
+connected kernel. Let $g_E$ be the mean-zero N\'eron
+function for the origin of $E$; take
+$\lambda(P)=g_E(\pi(P)-z)+c$. Then
+\[
+ E_N(D)=N^{-2}
+   \begin{cases}
+        g_E(-Nz),& Nz\ne0,\\
+        -\log N-c,& Nz=0.
+   \end{cases}                                             \tag{9}
+\]
+In particular every irreducible component satisfies
+$E_N(D)=O(N^{-2}(1+\log N)^C)$.
+\end{theorem}
+
+\begin{lemma}\label{decay}
+For a divisor in the first case, let $\sigma$ be its induced
+volume measure on the regular part, normalized to mass one.
+There is a $\gamma>0$ with
+$|\widehat\sigma(k)|\ll(1+\|k\|)^{-\gamma}$ for
+$k\in\Z^n$.
+\end{lemma}
+\begin{proof}
+Let $\rho:\widetilde D\to A$ be a resolution onto $D$.
+The pullback of the appropriate power of the invariant
+K\"ahler form is a smooth density giving $\sigma$ after
+normalization and pushforward. No nonzero invariant real
+one-form on $A$ pulls back to zero. Indeed its $(1,0)$
+part would also vanish. The differences $D-D$ generate
+$A$, since the connected subgroup they generate has dimension
+at least $g-1$ and equality would make $D$ a translate.
+More explicitly the successive sums of the closed irreducible
+set $D-D$ stabilize by dimension, and their stable value is a
+connected subgroup. A finite sum of differences from
+$\widetilde D$ therefore maps onto $A$. Its differential
+is surjective somewhere, excluding such a vanishing form.
+
+In local real analytic coordinates and local affine lifts
+of $\rho$, for each unit real covector $\xi$ the phase
+$\xi\cdot\rho$ cannot be constant on any open set by
+analytic continuation. At each point some directional
+derivative of positive order is nonzero. Compactness of
+the resolution times the unit sphere gives a finite cover
+by product neighborhoods with a fixed directional derivative
+bounded away from zero on each. Use a smooth partition
+of unity and integrate in that direction, shrinking to
+coordinate boxes. Van der Corput's lemma gives power decay
+for order at least two. For order one use integration by
+parts, with the second derivatives uniformly bounded.
+Sum the finite estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rate}]
+For a translate, $\pi:A[N]\to E[N]$ is surjective with
+constant fiber size since its kernel in $A$ is connected
+and divisible. The mean-zero Green function satisfies
+$\sum_{Q\in E[N]} g_E(x+Q)=g_E(Nx)$ off the singularities.
+Both sides have the same distributional Laplacian and
+zero integral. Taking $x\to0$ after subtracting $g_E(x)$
+gives $-\log N$ for the sum over nonzero $Q$. This gives
+(9). The uniform bound follows either by the division-point
+estimate on $E$ or by averaging over the grid using the
+individual gap on points of the grid for the translates
+of the origin. For the latter, a nearest $N$-torsion point
+to $z$ has distance $\operatorname{dist}(Nz,0)/N$ in a
+flat metric whenever $Nz\ne0$.
+
+In the nontranslate case the flat Laplacian of $\lambda$
+is a constant times $\sigma-m$, by Poincar\'e--Lelong and
+the translation-invariant curvature of the canonical metric.
+For $k\ne0$ this gives
+\[
+             |\widehat\lambda(k)|\ll \|k\|^{-2-\gamma}.
+\]
+Take a nonnegative smooth radial probability bump of radius
+$r=N^{-1-\eta}$ in the flat metric, by dilation from a fixed
+bump, and denote its convolution with $\lambda$ by $\lambda_r$.
+Here $\eta>0$ is a sufficiently small fixed number. Averaging
+the Fourier series on the grid gives
+\[
+ \left|N^{-n}\sum_{P\in A[N]}\lambda_r(P)-\int\lambda\,dm\right|
+  \ll N^{-2-\gamma}
+      \sum_{k\ne0}\|k\|^{-2-\gamma}
+                 (1+Nr\|k\|)^{-n-1}
+  \ll N^{-2-\gamma+n\eta}.                               \tag{10}
+\]
+Outside distance $2r$ from $D$ the local difference
+$|\lambda_r-\lambda|$ is $O(r^2)$ by the mean-value
+property after subtracting a quadratic polynomial of
+constant Laplacian. Everywhere $|\lambda_r|\ll1+|\log r|$.
+Indeed the logarithmic tail for Haar measure follows from
+(4) and the local equations, and convolution costs at most
+$O(r^{-n})$ in density, so integration of the minimum
+of one and the resulting exponential tail gives this bound.
+For original non-omitted grid points $|\lambda(P)|\ll
+(1+\log N)^C$ by (1).
+
+It remains to count the grid points within distance $2r$
+of $D$, including the omitted ones. Each gives a disjoint
+ball of radius $4r$ for large $N$, containing $\sigma$-mass
+at least $c r^{n-2}$ by the local volume monotonicity formula
+for a complex hypersurface through a point within $2r$.
+This applies at singular points as well, since the density
+is the positive multiplicity. Their images under $[N]$
+are inside a ball of radius $4N^{-\eta}$ about zero.
+The $\sigma$-mass of the preimage of that ball is
+\[
+                      O(N^{-n\eta}+N^{-\gamma}).
+\]
+In fact majorize its indicator by dilation of a fixed smooth
+bump, whose torus Fourier coefficients have bounded absolute
+sum uniformly in the dilation by rapid decay. At every
+nonzero frequency $k$, the pushed measure has Fourier
+coefficient $\widehat\sigma(Nk)=O(N^{-\gamma})$ by
+Lemma~\ref{decay}. Taking $n\eta<\gamma/2$, the number
+of near grid points is therefore
+\[
+                   O(r^{-(n-2)}N^{-n\eta})
+                    =O(N^{n-2-2\eta}).
+\]
+Their normalized contribution to the comparison with (10)
+is $O(N^{-2-2\eta}(1+\log N)^C)$. Together with the
+mean-value bound this proves the theorem.
+\end{proof}
+
+The omission convention in (9) matters. When several
+components occur, dropping a torsion point on one of them
+also drops the other components' values there. One can
+apply Theorem~\ref{rate} to the separate sums and correct
+for the other omitted points. There are $O(N^{n-2})$
+grid points on the union by the same disjoint-ball argument
+at radius a small multiple of $1/N$. Thus the general error
+is $O(N^{-2}(1+\log N)^C)$, and if no component is a
+translate the power improvement holds by the finer count.
+
+\end{document}
+

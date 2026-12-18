@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Which groups of polynomial growth admit universal determinant approximation?}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among finitely generated groups of polynomial growth, universal
+determinant approximation along residual normal chains holds
+exactly for the virtually abelian groups. In the positive
+direction one gets convergence of all logarithmic spectral
+moments on arbitrary Farber sequences, using the arithmetic
+separation and analytic uniform tails of the companion paper.
+In the negative direction we compute the defect of Kammeyer's
+Heisenberg example on every finite quotient up to an error
+vanishing with the central order. A single operator has
+a continuum of different limits across nested chains and
+can fail to have a limit even on one nested chain.
+\end{abstract}
+
+\section{Conventions and results}
+For a matrix $B$ over $\C G$ use the spectral distribution
+of its singular values, with von Neumann trace on $\ell^2(G)$
+and ordinary unnormalized matrix trace. For a finite nonempty
+$G$-set $X$, use the permutation representation on $\C[X]$,
+dividing the resulting trace by $|X|$. Write these measures
+as $\mu_B$ and $\mu_{B,X}$. For $f(0)=0$ and $f(t)=\log t$
+on $t>0$ put
+\[
+    d(B)=\int f\,d\mu_B,\qquad d_X(B)=\int f\,d\mu_{B,X}.
+\]
+These are logarithms of Fuglede--Kadison determinants with
+zeros omitted. Either left or right multiplication can be
+used with the corresponding group ring convention. A Farber
+sequence here consists of finite $G$-sets in which the
+proportion of points fixed by each $g\ne1$ tends to zero.
+This includes regular quotients along nested finite-index
+normal subgroups of trivial intersection, called residual
+normal chains.
+
+\begin{theorem}\label{dichotomy}
+For a finitely generated group $G$ of polynomial growth the
+following are equivalent.
+\begin{enumerate}
+\item $G$ is virtually abelian.
+\item On every Farber sequence, every matrix over
+$\overline{\Q}G$ has convergence of all positive absolute
+moments of $f$ and convergence of $d_X(B)$ to $d(B)$.
+\item On every residual normal chain, every scalar element
+of $\Z G$ has convergence of $d_X(B)$ to $d(B)$.
+\end{enumerate}
+\end{theorem}
+
+We use the counterexample and infinite determinant calculation
+of H.~Kammeyer,
+\href{https://arxiv.org/abs/2609.15567}{\emph{A counterexample
+to the determinant approximation conjecture}}. Our positive
+direction uses \texttt{orbits.tex}, in particular its
+Theorem on uniform tails, with the Kummer application of
+OpenAI's \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, Theorem 7.6(ii). The example of nonconvergence
+and the negative direction for groups of polynomial growth
+can be obtained using only classical separation estimates,
+as explained below.
+
+\section{A positive result with no restriction on the shapes}
+\begin{lemma}\label{ui}
+If $G$ is finitely generated virtually abelian and $B$ is a
+fixed matrix over $\overline{\Q}G$, then for some $c,\beta>0$
+and \emph{all} finite nonempty $G$-sets $X$,
+\[
+         \mu_{B,X}\big((0,e^{-t})\big)\le c^{-1}e^{-ct^\beta}
+                           \qquad(t\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Choose a normal free abelian subgroup $A$ of finite index
+$m$, by passing to a core. For any unitary representation
+$V$ the representation induced from $V|_A$ is
+$V\otimes\C[G/A]$ and contains $V$ isometrically via the
+constant vector. Thus it suffices to bound the count in
+this induced representation with an extra fixed factor $m$.
+
+For $V=\C[X]$, decompose into $A$-orbits. Each contributes
+to $V|_A$ all the characters in one finite subgroup of
+$\widehat A\simeq\T^b$, each once. Induce each character
+$\chi$ to $G$, using fixed coset representatives. The
+resulting matrix $B(\chi)$ has fixed dimensions and entries
+Laurent polynomials in $\chi$ over $\overline{\Q}$, since
+each group element permutes representatives with fixed
+$A$-multipliers. Its norm is uniformly bounded.
+
+At rank $r>0$ the sum of squares of absolute values of the
+$r$-minors is the product of the squared positive singular
+values. Thus if one positive singular value is smaller than
+$e^{-t}$, some nonzero minor has absolute value at most
+$C_B e^{-t}$. Apply the sparse cyclotomic bound and the
+uniform tail theorem of \texttt{orbits.tex} on each finite
+subgroup, sum over the fixed list of minors and possible
+ranks, then mix with the orbit weights. Rank-zero blocks
+contribute nothing. The same argument is trivial if $b=0$.
+\end{proof}
+
+For a Farber sequence, traces of all powers of $B^*B$
+converge by reading the finitely many group elements in
+each power. The singular measures are supported on a fixed
+compact interval and so converge weakly. The tail estimate
+also holds on the limit by the open-set inequality. Truncate
+$f$, or $|f|^p$ for $p>0$, by a continuous cutoff equal
+to zero in a neighborhood of zero and one above $e^{-t}$.
+The error tends uniformly to zero by the lemma. This proves
+the first implication in Theorem~\ref{dichotomy}. The
+second is immediate.
+
+The same proof shows that for an arbitrary sequence of finite
+actions of a fixed virtually abelian group, weak convergence
+of their spectral distributions already forces convergence
+of all these moments, even at a limit with a nonzero atom at
+zero. Uniformity over the whole finite character subgroup is
+essential here. An arbitrary deterministic choice of one
+character can have a nonzero value tending to zero.
+
+\section{A formula on every Heisenberg quotient}
+Write $H=\langle a,b,c:[a,b]=c,\ c\ \text{central}\rangle$
+for the integral Heisenberg group, with $[a,b]=aba^{-1}b^{-1}$.
+Take $D=ab^{-1}$ and
+\[
+                            B=1-\lambda(a-b)
+\]
+for a fixed integer $\lambda\ge2$. The infinite logarithmic
+determinant is $\log\lambda$, by the calculation of Kammeyer,
+Section 3, replacing $2(1-z)$ by $\lambda(1-z)$ in the
+same crossed-product formula. Only $\lambda=2$ is needed
+for the dichotomy.
+
+In a finite quotient $Q$ use the same generator letters.
+Write $m=\ord(c)$ and let $h$ be the order of $D$ modulo
+$\langle c\rangle$. Then $m\mid h$ by commuting $D^h$
+with $b$. Write $D^h=c^s$ and define $d=\gcd(m,s)$. Put
+\[
+                  J(d)=\sum_{l\mid d}l\varphi(l).
+\]
+\begin{theorem}\label{defect}
+On the regular action of $Q$ the operator $B$ is invertible
+and
+\[
+  d_Q(B)=\left(1-\frac{J(d)}{mh}\right)\log\lambda
+          +O_\lambda\left(\frac{\tau(m)}{m}
+                        +\frac{\log^2(2h)}{h}\right),       \tag{1}
+\]
+where $\tau(m)$ counts the divisors of $m$.
+\end{theorem}
+
+\begin{proof}
+Invertibility follows already by reduction of the integral
+matrix modulo any prime dividing $\lambda$. Decompose the
+regular representation into the $m$ equal central character
+spaces $c=\alpha$. Set $l=\ord(\alpha)$ and $T=a-b=(D-1)b$.
+In this space $DTD^{-1}=\alpha T$. Thus
+\[
+    |\det(1-\lambda T)|^l
+         =|\det(1-\lambda^l T^l)|,\qquad
+             T^l=(-1)^l(1-D^l)b^l ,
+\]
+by the root-of-unity product, since $bDb^{-1}=\alpha^{-1}D$.
+Here $b^l$ and $D$ are commuting unitaries. Write
+$x,y$ for joint eigenvalues of $D^l,b^l$. Each contributes,
+after division by $l$, the amount
+\[
+                l^{-1}\log|1-(-\lambda)^l (1-x)y|.          \tag{2}
+\]
+Conditional on $\alpha$, the eigenvalues of $D$ range
+uniformly over the $h$th roots of $\alpha^s$. This follows
+by restricting the regular action to the abelian subgroup
+generated by $D,c$. Thus $x$ is uniform on the $q=h/l$
+solutions of $x^q=\alpha^s$. In particular $x=1$ has
+probability $l/h$ if $l\mid s$ and zero otherwise.
+These eigenvalues give exactly zero in (2).
+
+We check the uniform error on the remaining eigenvalues;
+any dependence of $y$ on $x$ is allowed. Put $r=\lambda^{-l}$.
+After subtracting $\log\lambda$ the upper error in (2) is
+at most $l^{-1}\log 3$, and the lower error is bounded in
+magnitude on its negative side by
+\[
+                l^{-1}\log^+\frac1{\big||1-x|-r\big|}.
+                                                            \tag{3}
+\]
+When $l>3\log(2h)/\log\lambda$, every $x\ne1$ is at
+distance $\gg 1/h$ from one, since $x^h=1$. Hence
+$\big||1-x|-r\big|\ge |1-x|/2$. On a rotated $q$-grid the
+mean of $\log^+(1/|1-x|)$ with $x=1$ omitted and denominator
+$q$ is $O(1+\log(2h)/q)$. Indeed after the nearest point
+the ordered distances are bounded below by constant multiples
+of $i/q$ for $1\le i<q$, and $\sum_{i\le q}\log(q/i)=O(q)$.
+
+For $l\le3\log(2h)/\log\lambda$, let $\xi,\bar\xi$ be the
+two unit points with $|1-\xi|=r$. They have degree at most
+two and logarithmic heights $O_\lambda(l)$ by
+$\xi+\bar\xi=2-r^2$. Neither is a root of unity since
+$2-r^2$ is a nonintegral rational. The classical
+Baker--W\"ustholz bound for two logarithms gives
+\[
+                  |x-\xi|,\ |x-\bar\xi|
+                      \ge \exp(-C_\lambda l\log(2h)).
+\]
+Indeed bound the nonzero linear form
+$h\log\xi-2k\log(-1)$ with the integer $k$ making its
+modulus smallest, then use $x^h=1$ and telescoping.
+The other logarithm has fixed height and the field degree
+is bounded. The identity
+\[
+          \big||1-x|-r\big|
+             =\frac{|x-\xi|\,|x-\bar\xi|}{|1-x|+r}
+\]
+and the same ordered-distance estimate give mean bound
+$O_\lambda(1/l+\log(2h)/q)$ in (3). In this case the second
+term is $O_\lambda(\log^2(2h)/h)$. The previous case gives
+$O_\lambda(1/l+\log(2h)/h)$ after division by $l$.
+
+Average over $\alpha$ using
+$\sum_{l\mid m}\varphi(l)/l\le\tau(m)$. The zero contribution
+has mass exactly $J(d)/(mh)$, proving (1).
+\end{proof}
+
+\section{A spectrum of failures}
+
+For odd positive integers $m\mid h$ take the quotient
+with horizontal coordinates modulo $h$ and central coordinate
+modulo $m$ in the usual integral upper unitriangular
+presentation. The multiplication is well defined since
+$m\mid h$. These are nested quotients under coordinatewise
+divisibility. The letters $h,m$ are exactly the orders used
+in Theorem~\ref{defect} and $D^h=1$ since $h$ is odd.
+Consequently the defect divided by $\log\lambda$ is
+\[
+ \frac{m}{h}\frac{J(m)}{m^2}+o(1)
+     =\frac{m}{h}\prod_{p^a\parallel m}
+                    \frac{p+p^{-2a}}{p+1}+o(1)              \tag{4}
+\]
+as $m\to\infty$. In particular:
+\begin{itemize}
+\item On the principal $p^i$ chain for an odd prime, the
+limit of $d_Q(B)$ is $\log\lambda/(p+1)$.
+\item For any $0<u\le1$ a principal chain has limiting
+$d_Q(B)=u\log\lambda$. For $u=1$ multiply successively by
+all odd primes just once. For $u<1$ write $-\log(1-u)$ as
+an infinite sum of distinct terms
+$-\log((p+p^{-2})/(p+1))$. Such a sum exists because the
+positive terms tend to zero and have divergent sum. In
+increasing prime order take each term strictly smaller
+than the current remainder. A positive limiting remainder
+would force all sufficiently late terms to be used.
+The partial products of the selected primes are the levels.
+\item On a single residual chain the limit need not exist.
+Starting at $m=h=p^{a_i}$, first increase $h$ to
+$p^{a_{i+1}}$ keeping $m$ fixed, then increase $m$ to
+match, where $a_{i+1}-a_i\to\infty$. The two subsequences
+tend to $\log\lambda$ and $\log\lambda/(p+1)$ respectively.
+\end{itemize}
+
+For contrast, on any one residual normal chain of $H$
+the accumulation set of $d_Q(B)$ has at most one
+accumulation point of its own, and the only possibility
+is $\log\lambda$. Indeed $m$ tends to infinity by residuality
+and increases under divisibility. The main defect factor
+is
+\[
+       \frac{1}{(h/m)(m/d)^2}\frac{J(d)}{d^2}.
+\]
+To stay bounded away from zero the two positive integer
+ratios have to stay bounded. For any fixed pair of ratios
+on a subsequence $d$ increases under divisibility, so
+$J(d)/d^2$ converges by the decreasing factors in (4),
+valid also at $p=2$ for this arithmetic function. Only
+finitely many limits of positive defect above a fixed
+threshold are possible.
+
+\begin{proof}[Completion of Theorem~\ref{dichotomy}]
+By Gromov's polynomial growth theorem and passage to a
+torsion-free finite-index subgroup, in the remaining case
+$G$ has a torsion-free nonabelian finitely generated
+nilpotent subgroup $K$ of finite index. Choose $a,b\in K$
+with $[a,b]=c\ne1$ central, by taking $a$ in the penultimate
+nontrivial lower central term and using the definition of
+the final term. Then $\langle a,b\rangle$ is isomorphic to
+$H$: a relation $a^i b^j c^k=1$ forces $i=j=0$ by
+commutators and then $k=0$ by torsion-freeness.
+
+Choose a faithful integral upper unitriangular representation
+of $K$ by the classical Mal'cev embedding theorem. Reduce it
+modulo $p^i$ for a fixed sufficiently large odd prime $p$.
+To obtain normal subgroups in the whole group, it is
+convenient to take $K$ normal at the outset by passing to
+its core, still nonabelian since $G$ is not virtually abelian.
+Induce the integral representation to $G$ and reduce there.
+This gives a residual normal chain as the induced integral
+representation is faithful. On $K$ it is block diagonal
+with unitriangular blocks corresponding to conjugates.
+Every element of $K$ therefore has order dividing $p^i$
+in the quotient for $p$ greater than the block size,
+by the binomial formula. The order of $c$ is exactly
+$p^i$ by choosing $p$ also avoiding a nonzero entry on
+the first nonzero superdiagonal of the original image of
+$c$ minus the identity. That entry scales by the exponent
+on taking powers. Thus in the image of $H$ one has
+$m=h=d=p^i$. Formula (1) gives limit $\log 2/(p+1)$
+for $\lambda=2$.
+
+Restriction of the regular representation of a finite
+group to a subgroup is a sum of regular representations,
+and the normalized traces agree there. At the infinite
+level the canonical traces agree on the subgroup algebra
+as well, hence the spectral distributions agree by moments.
+The limit just obtained differs from $\log 2$, finishing
+the proof.
+\end{proof}
+
+The proof identifies the cutoff between the positive and
+negative conclusions within polynomial growth. Outside this
+class the same argument gives a negative test whenever an
+embedded Heisenberg group has induced finite quotients with
+defect bounded away from zero in (1).
+\end{document}
+
